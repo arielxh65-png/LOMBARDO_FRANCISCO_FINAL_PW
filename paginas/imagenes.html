@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imágenes de Productos Informáticos</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        /* Contenedor de la galería */
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        /* Card de cada producto */
+        .producto-card {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            max-width: 300px;
+            flex: 1 1 250px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagen del producto */
+        .producto-card img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Nombre del producto */
+        .producto-card h3 {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        /* Descripción */
+        .producto-card p {
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .producto-card img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Página de Imágenes de Productos Informáticos</h1>
+    <p>Galería de nuestros productos informáticos.</p>
+</header>
+
+<main>
+    <section class="galeria">
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=400" alt="Teclado Mecánico RGB">
+            <h3>Teclado Mecánico RGB</h3>
+            <p>Teclado mecánico profesional con retroiluminación RGB personalizable y switches táctiles.</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=400" alt="Mouse Gaming Inalámbrico">
+            <h3>Mouse Gaming Inalámbrico</h3>
+            <p>Mouse para gaming con sensor de 16000 DPI, diseño ergonómico y tecnología inalámbrica.</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400" alt="Monitor Gaming 144Hz">
+            <h3>Monitor Gaming 144Hz</h3>
+            <p>Monitor de alta frecuencia 144Hz para experiencia de gaming fluida sin tearing, panel IPS.</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=400" alt="Auriculares con Cancelación de Ruido">
+            <h3>Auriculares con Cancelación de Ruido</h3>
+            <p>Auriculares con cancelación de ruido activa y sonido surround 7.1.</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400" alt="Laptop Gaming">
+            <h3>Laptop Gaming</h3>
+            <p>Laptop gaming de alto rendimiento con tarjeta gráfica dedicada y procesador de última generación.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

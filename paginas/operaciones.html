@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Interactiva</title>
+
+  <!-- CSS correcto -->
+  <link rel="stylesheet" href="../css/estilos.css">
+
+  <style>
+    /* Ajustes propios de esta página */
+
+    .calculator-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .operations-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .op-card {
+      flex: 1;
+      min-width: 250px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .op-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .calc-btn {
+      background: #1d72f3;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .calc-btn:hover {
+      background: #0d4ec4;
+    }
+
+    #resultado {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Calculadora de Operaciones</h1>
+      <div id="user-display-calculator"></div>
+    </header>
+
+    <main>
+      <section class="calculator-container">
+
+        <h2>Operaciones Disponibles</h2>
+
+        <div class="operations-row">
+
+          <div class="op-card">
+            <h3>Suma</h3>
+            <p>Suma los dos números ingresados.</p>
+            <button class="calc-btn" onclick="calcular('suma')">Calcular</button>
+          </div>
+
+          <div class="op-card">
+            <h3>División</h3>
+            <p>Divide el primer número entre el segundo.</p>
+            <button class="calc-btn" onclick="calcular('div')">Calcular</button>
+          </div>
+
+          <div class="op-card">
+            <h3>Promedio</h3>
+            <p>Calcula el promedio de dos valores.</p>
+            <button class="calc-btn" onclick="calcular('prom')">Calcular</button>
+          </div>
+
+        </div>
+
+        <div id="resultado"></div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Importación SOLO del script necesario -->
+  <script src="../js/calculos.js"></script>
+
+</body>
+</html>

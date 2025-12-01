@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Noticias — NIHON MEDIA</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <!-- Header simplificado -->
+  <header>
+    <h1>Noticias</h1>
+    <nav id="menuPrincipal">
+      <ul class="menu">
+        <li><a href="redsocial.html">Red Social</a></li>
+        <li><a href="comentarios.html">Comentarios</a></li>
+        <li><a href="noticias.html" aria-current="page">Noticias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p class="lead">Últimas noticias.</p>
+
+    <section class="media-grid">
+
+      <!-- Noticia 1 -->
+      <article class="media-card">
+        <img src="../statics/imagen/nihon.png" alt="Noticia 1" />
+        <div class="media-body">
+          <h3>Carreras que serán acreditadas próximamente</h3>
+          <p>Ing Electromecánica, Ing. Informática, Ing. Diseño Gráfico.</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="news-1" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Noticia 2 -->
+      <article class="media-card">
+        <img src="../statics/imagen/nihon.png" alt="Noticia 2" />
+        <div class="media-body">
+          <h3>Renovación del precio de aranceles</h3>
+          <p>Acercarse a atención al estudiante para recibir más detalles.</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="news-2" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Noticia 3 -->
+      <article class="media-card">
+        <img src="../statics/imagen/nihon.png" alt="Noticia 3" />
+        <div class="media-body">
+          <h3>Becados de la gobernación</h3>
+          <p>Ya está disponible la lista de requisitos para la renovación de becas 2026.</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="news-3" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const likeButtons = document.querySelectorAll('.like-btn');
+
+    likeButtons.forEach(button => {
+      const id = button.dataset.id;
+      const countEl = button.querySelector('.like-count');
+      if (!countEl) return;
+
+      const storedCount = localStorage.getItem(id);
+      if (storedCount) {
+        countEl.textContent = storedCount;
+        button.setAttribute('aria-pressed', 'true');
+      }
+
+      button.addEventListener('click', () => {
+        let count = parseInt(countEl.textContent) || 0;
+        count++;
+        countEl.textContent = count;
+        button.setAttribute('aria-pressed', 'true');
+        localStorage.setItem(id, count);
+      });
+    });
+  });
+  </script>
+</body>
+</html>

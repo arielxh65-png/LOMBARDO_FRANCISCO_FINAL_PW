@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Inscripción</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <style>
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #50c878; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Formulario de Inscripción</h1>
+    </header>
+
+    <main>
+        <section class="container">
+            <form id="formInscripcion">
+                <div class="card">
+                    <h3>Nombre</h3>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="card">
+                    <h3>Apellido</h3>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
+
+                <div class="card">
+                    <h3>Email</h3>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="card">
+                    <h3>Curso</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="curso" value="Python"> Python</label>
+                        <label><input type="checkbox" name="curso" value="Java"> Java</label>
+                        <label><input type="checkbox" name="curso" value="CSS"> CSS</label>
+                        <label><input type="checkbox" name="curso" value="SQL"> SQL</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/formulario_matriculacion.js"></script>
+</body>
+</html>

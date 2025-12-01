@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Paisajes</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    /* Contenedor principal de la galería */
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    /* Card de imagen */
+    .image-card {
+      position: relative;
+      width: 250px;
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .image-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Imagen frontal y trasera */
+    .image-front, .image-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      border-radius: 10px;
+    }
+
+    .image-front { opacity: 1; transform: scale(1); }
+    .image-back { opacity: 0; transform: scale(1.1); }
+
+    .image-card:hover .image-front { opacity: 0; transform: scale(0.9); }
+    .image-card:hover .image-back { opacity: 1; transform: scale(1); }
+
+    /* Descripción */
+    .descripcion {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      text-align: center;
+      padding: 5px 0;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 600px) {
+      .image-card {
+        width: 90%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Galería de Paisajes</h1>
+      <div id="user-display-gallery"></div>
+    </header>
+
+    <main>
+      <section class="galeria">
+        <!-- Card 1 -->
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Montañas al Amanecer" class="image-front">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Montañas Vista Posterior" class="image-back">
+          <div class="descripcion">Montañas majestuosas al amanecer, un paisaje inspirador.</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Playa Tropical" class="image-front">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Playa Vista Posterior" class="image-back">
+          <div class="descripcion">Playa tropical con arena blanca y aguas cristalinas.</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400" alt="Bosque Verde" class="image-front">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400" alt="Bosque Vista Posterior" class="image-back">
+          <div class="descripcion">Bosque frondoso con luz filtrándose entre los árboles.</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" alt="Desierto Dorado" class="image-front">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" alt="Desierto Vista Posterior" class="image-back">
+          <div class="descripcion">Dunas doradas en un desierto extenso y tranquilo.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

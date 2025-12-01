@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rick & Morty — Prueba de API´s</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Rick & Morty</h1>
+    <div id="user-display"></div> <!-- Saludo uniforme en todas las páginas -->
+  </header>
+
+  <nav id="menuPrincipal">
+    <ul class="menu">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="clima.html">Clima</a></li>
+      <li><a href="paises.html">Países</a></li>
+      <li><a href="pokemon.html">Pokémon</a></li>
+      <li><a href="rick_morty.html">Rick & Morty</a></li>
+      <li><a href="cripto.html">Criptomonedas</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="input-block">
+      <input type="number" id="rickIdInput" placeholder="ID del personaje">
+      <button id="buscarRick">Buscar</button>
+    </section>
+
+    <div id="rickDetalle" class="card"></div>
+    <div id="error" class="error"></div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/bienvenida.js"></script>
+  <script src="../js/edad.js"></script>
+  <script src="../js/rick_morty.js"></script>
+</body>
+</html>
+

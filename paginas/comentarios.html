@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comentarios — NIHON MEDIA</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <!-- Header simplificado -->
+  <header>
+    <h1>Comentarios</h1>
+    <nav id="menuPrincipal">
+      <ul class="menu">
+        <li><a href="redsocial.html">Red Social</a></li>
+        <li><a href="comentarios.html" aria-current="page">Comentarios</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p class="lead">Sección de comentarios con botón de like.</p>
+
+    <section class="media-grid">
+
+      <!-- Comentario 1 -->
+      <article class="media-card">
+        <div class="media-body">
+          <h3>UNG Torneo 2025 · 2 horas</h3>
+          <p>Ganador Futsal Masc. 8vo semestre Ing. Electromecánica</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="coment-1" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentario 2 -->
+      <article class="media-card">
+        <div class="media-body">
+          <h3>UNG Torneo 2025 · Ayer</h3>
+          <p>Ganador Futsal Fem. 5to semestre FACEM</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="coment-2" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentario 3 -->
+      <article class="media-card">
+        <div class="media-body">
+          <h3>UNG Torneo 2025 · 3 días</h3>
+          <p>Ganador Volley Mixto 9no semestre Psicología</p>
+          <div class="like-row">
+            <button class="like-btn" data-id="coment-3" aria-pressed="false">
+              <svg class="icon-heart" viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.35-9-6.9C-0.1 9.9 3.4 4 8.5 5.6 10.2 6.2 12 8 12 8s1.8-1.8 3.5-2.4C20.6 4 24.1 9.9 21 14.1 19 16.65 12 21 12 21z"/>
+              </svg>
+              <span class="like-count">0</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const likeButtons = document.querySelectorAll('.like-btn');
+
+    likeButtons.forEach(button => {
+      const id = button.dataset.id;
+      const countEl = button.querySelector('.like-count');
+      if (!countEl) return;
+
+      const storedCount = localStorage.getItem(id);
+      if (storedCount) {
+        countEl.textContent = storedCount;
+        button.setAttribute('aria-pressed', 'true');
+      }
+
+      button.addEventListener('click', () => {
+        let count = parseInt(countEl.textContent) || 0;
+        count++;
+        countEl.textContent = count;
+        button.setAttribute('aria-pressed', 'true');
+        localStorage.setItem(id, count);
+      });
+    });
+  });
+  </script>
+</body>
+</html>

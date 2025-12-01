@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataBase Solutions - Nuestro Equipo</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        /* Contenedor de miembros en fila */
+        .equipo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        /* Card individual */
+        .empleado-card {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            max-width: 400px;
+            flex: 1 1 300px; /* flexible para responsivo */
+            transition: transform 0.2s;
+        }
+
+        .empleado-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagen del miembro */
+        .empleado-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Información del miembro */
+        .empleado-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2em;
+        }
+
+        .empleado-info p {
+            margin: 2px 0;
+        }
+
+        @media (max-width: 600px) {
+            .empleado-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .empleado-img {
+                margin: 0 0 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Nuestro Equipo</h1>
+        <p>Profesionales especializados en bases de datos</p>
+    </div>
+</header>
+
+<main class="container">
+    <div class="equipo">
+        <div class="empleado-card">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Daysi Britos" class="empleado-img">
+            <div class="empleado-info">
+                <h3>Daysi Britos</h3>
+                <p><strong>Especialista en MySQL</strong></p>
+                <p>5 años de experiencia en administración y optimización de bases de datos MySQL.</p>
+            </div>
+        </div>
+
+        <div class="empleado-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Ivan Acosta" class="empleado-img">
+            <div class="empleado-info">
+                <h3>Ivan Acosta</h3>
+                <p><strong>Experto en MongoDB</strong></p>
+                <p>Especialista en bases de datos NoSQL y arquitecturas distribuidas.</p>
+            </div>
+        </div>
+
+        <div class="empleado-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Sofia Ayala" class="empleado-img">
+            <div class="empleado-info">
+                <h3>Sofia Ayala</h3>
+                <p><strong>Arquitecta de Datos</strong></p>
+                <p>Diseña soluciones escalables de bases de datos para empresas grandes.</p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
